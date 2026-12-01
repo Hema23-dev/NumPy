@@ -1,0 +1,962 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "18ed179e-dd6c-47c9-a122-9ecc34f555b2",
+   "metadata": {},
+   "source": [
+    "## 1. Why Numpy?\n",
+    "\n",
+    "There are 5 important core purpose.\n",
+    "\n",
+    "1. Speed\n",
+    "2. Structure\n",
+    "3. Vectorization\n",
+    "4. Math\n",
+    "5. AI foundation"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4205a5b5-2b7d-44ec-bdfc-aaafd557a492",
+   "metadata": {},
+   "source": [
+    "## How to create Numpy arrays?\n",
+    "\n",
+    "* Array process the number operations faster\n",
+    "* Array is homogeneous datatype(take only one type of datatype)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "00bda0d0-5ee9-4239-b0d3-0ee9ed8e0edb",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "2a97cc30-0379-41bf-8fce-3219d34b7b54",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([30, 40, 50])"
+      ]
+     },
+     "execution_count": 2,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "np.array(object=[30,40,50])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5c6b406e-9dae-406d-a478-446228709258",
+   "metadata": {},
+   "source": [
+    "## 1. Efficient Numerical Computation(Speed Engine)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "e4a98ccf-0b71-4102-bf91-3e6337a5a492",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "List Time:  0.00997 seconds\n",
+      "Numpy array time:  0.00045 seconds\n",
+      "Speed difference between Numpy and list :  21.91 is faster\n"
+     ]
+    }
+   ],
+   "source": [
+    "## Checking the List computation of adding two list and adding two numpy arrays - to see the computational speed\n",
+    "\n",
+    "import numpy as np\n",
+    "import time\n",
+    "\n",
+    "size =  100000\n",
+    "\n",
+    "# lists\n",
+    "lst1 = list(range(size))\n",
+    "lst2 = list(range(size))\n",
+    "\n",
+    "# Numpy arrays\n",
+    "arr1 = np.array(lst1)\n",
+    "arr2 = np.array(lst2)\n",
+    "\n",
+    "# list timing\n",
+    "start = time.time()\n",
+    "result_list = [lst1[i] + lst2[i] for i in range(size)]\n",
+    "#print(result_list)\n",
+    "list_time = time.time() - start \n",
+    "\n",
+    "# Numpy array\n",
+    "start1 = time.time()\n",
+    "result_array = arr1 + arr2\n",
+    "#print(result_array)\n",
+    "array_time = time.time() - start1\n",
+    "\n",
+    "print(f\"List Time: {list_time: .5f} seconds\")\n",
+    "print(f\"Numpy array time: {array_time: .5f} seconds\")\n",
+    "print(f\"Speed difference between Numpy and list : {list_time / array_time : .2f} is faster\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f472dbb9-440a-4005-89e3-4914a90be8cf",
+   "metadata": {},
+   "source": [
+    "# Purpose:\n",
+    "\n",
+    "1. Handle large scale calculations fast\n",
+    "\n",
+    "# Why not do with same operations with other Data Structures like list?\n",
+    "\n",
+    "1. Python lists -> slow(loop-based)\n",
+    "\n",
+    "2. Numpy Array -> optimized (c-level(parallel or fast) execution)\n",
+    "\n",
+    "\n",
+    "=========================================================================================================================\n",
+    "  "
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ed2ecfad-c6d8-4e24-9916-9525451cfde1",
+   "metadata": {},
+   "source": [
+    "## 2. Multi-Dimensional Data Handling (Data structure)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "92d92cf6-aa3f-44cd-bbf3-6447703a3a2b",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "1"
+      ]
+     },
+     "execution_count": 10,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "one_d_arr = np.array([1,2,3,4])\n",
+    "one_d_arr.ndim"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "1bd4d9e3-d48d-46e7-9cf6-b402c38ab262",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "2"
+      ]
+     },
+     "execution_count": 11,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "two_d_arr = np.array([[1,2,3,4]])\n",
+    "two_d_arr.ndim"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "2576105a-1764-4739-9c35-4d51f9833fd6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2\n",
+      "(2, 2)\n"
+     ]
+    }
+   ],
+   "source": [
+    "arr = np.array([[1,2],[3,4]])\n",
+    "print(arr.ndim)  # 2 dimensional\n",
+    "print(arr.shape) # 2,2 2 rows,2 columns"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "68514508-6657-45ff-a088-2fe9be7dd0e3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "3\n",
+      "(1, 2, 2)\n"
+     ]
+    }
+   ],
+   "source": [
+    "arr = np.array([[[1,2],[3,4]]])\n",
+    "print(arr.ndim)  # 3 dimensional\n",
+    "print(arr.shape) # 1,2,2 -> 1-container, 2 rows, 2 columns"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3d552daf-b193-4560-8300-d3d70694d91d",
+   "metadata": {},
+   "source": [
+    "# Why this is used\n",
+    "\n",
+    "* 2D - matrix(black and white images)\n",
+    "* 3D+ - tensors(colored images)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "af53cc12-76dd-48b8-9e18-988c9fe12e00",
+   "metadata": {},
+   "source": [
+    "# 3. Vectorization Operations\n",
+    "\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "6140da8c-e3ca-4ecb-96fc-7cd77b085471",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[np.int64(2), np.int64(4), np.int64(6), np.int64(8)]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# WITHOUT NUMPY ARRAY\n",
+    "\n",
+    "arr = np.array([1,2,3,4])\n",
+    "result = []\n",
+    "\n",
+    "for i in range(len(arr)):\n",
+    "    result.append(arr[i]*2) \n",
+    "\n",
+    "print(result)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "f56c5b18-56df-44a8-9cb7-114e1bbd15c9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[2 4 6 8]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# WITH NUMPY ARRAYS\n",
+    "\n",
+    "result1 = arr * 2\n",
+    "print(result1)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "83a68065-1f46-463d-9e38-32641f2c4313",
+   "metadata": {},
+   "source": [
+    "# Here same work .. but Numpy removes the repetition"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ed311509-4ff3-4f38-bece-a12b2dbc8eb6",
+   "metadata": {},
+   "source": [
+    "# Real life Vectorization examples\n",
+    "\n",
+    "1. WASHING CLOTHES ONE-BY-ONE (SLOW AND TIME CONSUMING) VS WASHING CLOTHES IN MACHINES(FAST AND PARALLEL EXECUTION)\n",
+    "\n",
+    "==================================================================================================================="
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "68b03029-5799-4dc1-9217-79ac5ae8c90f",
+   "metadata": {},
+   "source": [
+    "# 4. Mathematical and Statistical operations\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "9ee6364a-1aa2-4388-9b5c-4812f2946a6e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2.5\n",
+      "1.118033988749895\n"
+     ]
+    }
+   ],
+   "source": [
+    "arr = np.array([1,2,3,4])\n",
+    "\n",
+    "print(np.mean(arr))\n",
+    "print(np.std(arr))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c64e2e97-b087-4922-bdb7-fa627bb56b65",
+   "metadata": {},
+   "source": [
+    "## Purpose\n",
+    "\n",
+    "* Mean,variance,std -> ML basics\n",
+    "\n",
+    "* Linear algebra -> Deep learning core\n",
+    "\n",
+    "## NOTE: \" ALL INTELLIGENCE IN AI COMES FROM MATH - NUMPY EXECUTES IT\"\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2990ab0c-fe90-4dd6-b5bb-733088b66aa3",
+   "metadata": {},
+   "source": [
+    "## 5. Foundation for Machine Learning and Deep learning"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "152fbed1-10d7-410e-a2e3-a35fb235d511",
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "NameError",
+     "evalue": "name 'X' is not defined",
+     "output_type": "error",
+     "traceback": [
+      "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+      "\u001b[0;31mNameError\u001b[0m                                 Traceback (most recent call last)",
+      "Cell \u001b[0;32mIn[22], line 1\u001b[0m\n\u001b[0;32m----> 1\u001b[0m np\u001b[38;5;241m.\u001b[39mdot(\u001b[43mX\u001b[49m,w)\u001b[38;5;241m+\u001b[39mb\n",
+      "\u001b[0;31mNameError\u001b[0m: name 'X' is not defined"
+     ]
+    }
+   ],
+   "source": [
+    "np.dot(X,w)+b"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8a4447d8-2267-4729-8782-44925c6ce873",
+   "metadata": {},
+   "source": [
+    "## Purpose\n",
+    "\n",
+    "* Act as the base layer for all AI libraries\n",
+    "\n",
+    "## Why it matters\n",
+    "\n",
+    "* Tensorflow\n",
+    "\n",
+    "* Pytorch"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1283a916-61fe-4aee-81d7-7cf37888105e",
+   "metadata": {},
+   "source": [
+    "## Problem Statement : We are going to build a simple brain using NumPy\n",
+    "\n",
+    "Problem:\n",
+    "\n",
+    "Predict output using:\n",
+    "\n",
+    "y = 2x + 3\n",
+    "\n",
+    "w - 2\n",
+    "b - 3\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "60320c92-f2d0-4288-87c8-292f179620bd",
+   "metadata": {},
+   "source": [
+    "## Step1: Import Necessary libraries"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "29f4a188-e859-444a-be74-0500a93497c0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d8e0fda1-6b30-41e2-a38f-13c6828df3a3",
+   "metadata": {},
+   "source": [
+    "## Step 2: Data Collection"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "id": "ddce7ddb-b655-4a73-9f6b-112a9dff4a74",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "X = np.array([[1],[2],[3],[4]]) # X-inputs\n",
+    "y = np.array([[5],[7],[9],[11]]) # y - outputs"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0e2ebae5-192a-4d37-8cbe-43e51f458028",
+   "metadata": {},
+   "source": [
+    "## Step 3 : Data Understanding"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 29,
+   "id": "63367658-a59e-4ebf-9ed5-6533f3054753",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([[1],\n",
+       "       [2],\n",
+       "       [3],\n",
+       "       [4]])"
+      ]
+     },
+     "execution_count": 29,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "X"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "37a9ed5f-ba62-4365-98aa-db65eb99c0ac",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([[ 5],\n",
+       "       [ 7],\n",
+       "       [ 9],\n",
+       "       [11]])"
+      ]
+     },
+     "execution_count": 26,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "y"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 30,
+   "id": "2f647c76-79db-4b18-a2fa-5f0350c0ec06",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(4, 1)"
+      ]
+     },
+     "execution_count": 30,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "X.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 31,
+   "id": "3a53110f-7ddd-45ec-8dcc-d637bdd14cbe",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(4, 1)"
+      ]
+     },
+     "execution_count": 31,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "y.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "id": "3c0fd9c1-e355-4c55-ac45-71aa4037b396",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "2"
+      ]
+     },
+     "execution_count": 32,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "X.ndim"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 33,
+   "id": "b4144130-d0c6-4154-80ef-e5d1647bec29",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "2"
+      ]
+     },
+     "execution_count": 33,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "y.ndim"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e5cf864e-912b-43dc-b9b4-e0c568c57abc",
+   "metadata": {},
+   "source": [
+    "# Step 4: Data Preparation,Model Building,Model Training"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "47e60b41-6e3e-421a-867a-d137afe65fd2",
+   "metadata": {},
+   "source": [
+    "## Phase 1: The core 4-step SETUP STAGE"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c1d7afbc-d78e-40ea-abed-c3c5aa2e76be",
+   "metadata": {},
+   "source": [
+    "## 4.1 Initialize weights randomly"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 35,
+   "id": "53b7e642-7136-4d01-8482-3a4011123bcd",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "0.8620944916199502"
+      ]
+     },
+     "execution_count": 35,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "np.random.randn()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 36,
+   "id": "c38728f0-8971-4ced-9f00-67e0c3b838d6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Initial w: [[-1.42349446]]\n",
+      "Initial b: [[-0.28669429]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "w = np.random.randn(1,1)\n",
+    "b = np.random.randn(1,1)\n",
+    "\n",
+    "print(\"Initial w:\",w)\n",
+    "print(\"Initial b:\",b)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2c857fa5-7600-43c8-a213-cc5120896d37",
+   "metadata": {},
+   "source": [
+    "# 4.2 Forward pass propagation"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 41,
+   "id": "ae1d7b10-ac3f-4c9b-91ee-bc9d68696a7c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "weight [[-1.42349446]]\n",
+      "bias [[-0.28669429]]\n",
+      "Predictions : \n",
+      " [[-1.71018875]\n",
+      " [-3.13368321]\n",
+      " [-4.55717767]\n",
+      " [-5.98067213]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "def forward(X,w,b):\n",
+    "    return np.dot(X,w) + b\n",
+    "\n",
+    "y_pred = forward(X,w,b)\n",
+    "print(\"weight\",w)\n",
+    "print(\"bias\",b)\n",
+    "print(\"Predictions : \\n\", y_pred)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ecbedc8b-7f1e-4611-93a9-51bf8e3d65b6",
+   "metadata": {},
+   "source": [
+    "# 4.3 Loss Function (Error)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 42,
+   "id": "c0570413-4974-4f03-a762-862a9bd0a884",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Loss: 154.96461514245053\n"
+     ]
+    }
+   ],
+   "source": [
+    "def loss(y,y_pred):\n",
+    "    return np.mean((y - y_pred) ** 2)\n",
+    "\n",
+    "print(\"Loss:\" , loss(y,y_pred))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "83104ec8-4598-4663-8243-b4da91323bdd",
+   "metadata": {},
+   "source": [
+    "# Here the loss is 154.96 for the weight  , now  we will do back propagation and change weights to reduce the ERROR"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2dfdb712-2d3b-4617-9e07-36ff9156539a",
+   "metadata": {},
+   "source": [
+    "## 4.4 Backpropagation (Manual gradient)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 49,
+   "id": "9594721c-bdb0-42e8-bbf0-a2bd6d2793ef",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def gradients(X,y,y_pred):\n",
+    "     n = len(X)\n",
+    "\n",
+    "     dw = (-2/n) * np.dot(X.T,(y - y_pred))\n",
+    "     db = (-2/n) * np.sum(y - y_pred)\n",
+    "\n",
+    "     return dw,db\n",
+    "    "
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "00c5aa6e-8023-492c-9b51-95fce507faf5",
+   "metadata": {},
+   "source": [
+    "## Phase 2 : The Actual Training Phase"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 50,
+   "id": "cabf2ccd-44f6-4090-8214-e4a438ec5b93",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Before Training: [[-7.40416658]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Before Training:\" , forward(np.array([[5]]), w , b))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 51,
+   "id": "d8051413-aa77-47f4-8ae3-134ee4cef438",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 0, Loss: 154.96461514245053\n",
+      "Epoch 100, Loss: 0.33177119063747007\n",
+      "Epoch 200, Loss: 0.1821384067953219\n",
+      "Epoch 300, Loss: 0.0999918020796157\n",
+      "Epoch 400, Loss: 0.054894300763070905\n",
+      "Epoch 500, Loss: 0.0301363131136212\n",
+      "Epoch 600, Loss: 0.01654447466235293\n",
+      "Epoch 700, Loss: 0.009082718274835077\n",
+      "Epoch 800, Loss: 0.004986303460438187\n",
+      "Epoch 900, Loss: 0.0027374208301126158\n"
+     ]
+    }
+   ],
+   "source": [
+    "learning_rate = 0.01\n",
+    "\n",
+    "for i in range(1000):\n",
+    "    y_pred = forward(X,w,b)\n",
+    "\n",
+    "    dw,db = gradients(X,y,y_pred)\n",
+    "\n",
+    "    w = w - learning_rate * dw\n",
+    "    b = b - learning_rate * db\n",
+    "\n",
+    "    if i % 100 == 0:\n",
+    "        print(f\"Epoch {i}, Loss: {loss(y,y_pred)}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 52,
+   "id": "ccde3f9c-2912-48db-8709-ef707f547698",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "After Training: [[13.06645905]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"After Training:\", forward(np.array([[5]]),w,b))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fe5878b2-ddf7-4b65-b85a-e89ee052a04f",
+   "metadata": {},
+   "source": [
+    "# So learning = Updating weights and bias to reduce error."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f14b7b72-178b-4288-8f47-e303b45f7771",
+   "metadata": {},
+   "source": [
+    "## Step 5: Result"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 53,
+   "id": "f9727470-5c61-4243-9b71-3042de26210a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "final w: [[2.03226359]]\n",
+      "final b: [[2.90514112]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"final w:\" , w)\n",
+    "print(\"final b:\" , b)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8dcfff3e-4ed5-414f-81ad-c824e623aeb2",
+   "metadata": {},
+   "source": [
+    "## Our Execpted Result:\n",
+    "\n",
+    "* y = wx + b\n",
+    "\n",
+    "*  w= 2, b= 3\n",
+    "\n",
+    "## So after training , as execpted we got w = 2.0 , b=2.9 -> 3"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e2160c4e-893d-43f9-8349-d63ca785555a",
+   "metadata": {},
+   "source": [
+    "## We have built the Neural Network without Tensorflow and PyTorch"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8b5eeac3-0881-4674-98c8-856ff48f43c3",
+   "metadata": {},
+   "source": [
+    "## Therefore Why Numpy?\n",
+    "\n",
+    "Because they have these 5 core purposes\n",
+    "\n",
+    "* Speed - faster will be calculations \n",
+    "\n",
+    "* Structure - Machines don't see tables ... they see grids\n",
+    "\n",
+    "* Vectorization - Teaching Entire class at once\n",
+    "\n",
+    "* Math - \"Calculator for Scitentists\"\n",
+    "\n",
+    "* AI foundation - base layer for AI foundation"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "708d3945-6cb8-414a-a9c0-ed2cda74b97c",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.11"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
